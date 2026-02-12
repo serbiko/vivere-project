@@ -1,0 +1,117 @@
+// Prisma Schema para Vivere Entretenimentos
+// Sistema completo com Estoque e Estruturas
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== EVENTO ====================
+model Evento {
+  id                    Int       @id @default(autoincrement())
+  
+  // Dados Básicos da O.S
+  numero_os             String?
+  fornecedor            String?
+  data_os               DateTime  @default(now())
+  
+  // Dados do Evento
+  nome_evento           String
+  solicitante           String?
+  data_evento           DateTime
+  responsavel_evento    String?
+  local_evento          String?
+  contato_responsavel   String?
+  horario_evento        String?
+  
+  // Montagem e Desmontagem
+  data_inicio_montagem  DateTime?
+  data_entrega_montagem DateTime?
+  data_desmontagem      DateTime?
+  
+  // Responsável Vivere
+  responsavel_os        String?
+  contato_os            String?
+  
+  // Observações
+  observacoes           String?
+  
+  // Status de viabilidade (materiais disponíveis)
+  status_viabilidade    String    @default("PENDENTE") // VIAVEL, INVIAVEL, PENDENTE
+  
+  // Metadados
+  criadoEm              DateTime  @default(now())
+  atualizadoEm          DateTime  @updatedAt
+
+  // Relações
+  estruturas            EventoEstrutura[]
+
+  @@map("eventos")
+}
+
+// ==================== MATERIAIS ====================
+model Material {
+  id              Int       @id @default(autoincrement())
+  nome            String    @unique
+  descricao       String?
+  unidade         String    // "unidade", "metro", "m²"
+  quantidade      Int       @default(0) // quantidade total em estoque
+  
+  criadoEm        DateTime  @default(now())
+  atualizadoEm    DateTime  @updatedAt
+
+  // Relações
+  composicoes     ComposicaoEstrutura[]
+
+  @@map("materiais")
+}
+
+// ==================== TIPOS DE ESTRUTURA ====================
+model TipoEstrutura {
+  id              Int       @id @default(autoincrement())
+  tipo            String    // "PALCO" ou "TENDA"
+  tamanho         String    // "4x4", "6x6", "8x8", "10x10"
+  descricao       String?
+  
+  criadoEm        DateTime  @default(now())
+
+  // Relações
+  composicoes     ComposicaoEstrutura[]
+  eventosEstruturas EventoEstrutura[]
+
+  @@unique([tipo, tamanho])
+  @@map("tipos_estrutura")
+}
+
+// ==================== COMPOSIÇÃO (quais materiais formam cada estrutura) ====================
+model ComposicaoEstrutura {
+  id                Int           @id @default(autoincrement())
+  tipoEstruturaId   Int
+  materialId        Int
+  quantidade        Int           // quantidade deste material para esta estrutura
+
+  // Relações
+  tipoEstrutura     TipoEstrutura @relation(fields: [tipoEstruturaId], references: [id], onDelete: Cascade)
+  material          Material      @relation(fields: [materialId], references: [id], onDelete: Cascade)
+
+  @@unique([tipoEstruturaId, materialId])
+  @@map("composicao_estrutura")
+}
+
+// ==================== ESTRUTURAS DO EVENTO ====================
+model EventoEstrutura {
+  id                Int           @id @default(autoincrement())
+  eventoId          Int
+  tipoEstruturaId   Int
+  quantidade        Int           @default(1) // quantas desta estrutura no evento
+
+  // Relações
+  evento            Evento        @relation(fields: [eventoId], references: [id], onDelete: Cascade)
+  tipoEstrutura     TipoEstrutura @relation(fields: [tipoEstruturaId], references: [id])
+
+  @@map("evento_estruturas")
+}

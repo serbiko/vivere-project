@@ -1,0 +1,131 @@
+# =========================
+# DEPENDENCIES
+# =========================
+node_modules/
+.pnp
+.pnp.js
+# Se usar yarn berry zero-installs, comente as linhas abaixo
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.npm
+
+# =========================
+# BUILD & DIST (Production)
+# =========================
+dist/
+build/
+out/
+build-ssr/
+.output/
+.server/
+
+# =========================
+# ENVIRONMENT & SECURITY (CRITICAL)
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.env.*
+# Exceção: manter o exemplo para outros devs saberem as variaveis
+!.env.example
+!.env.test
+
+# Chaves e certificados
+*.pem
+*.key
+*.cert
+*.crt
+
+# =========================
+# LOGS & DIAGNOSTICS
+# =========================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# =========================
+# TESTING & COVERAGE
+# =========================
+coverage/
+*.lcov
+.nyc_output/
+cypress/videos/
+cypress/screenshots/
+playwright-report/
+test-results/
+
+# =========================
+# IDE & EDITOR
+# =========================
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# JetBrains (WebStorm, IntelliJ)
+.idea/
+*.iml
+
+# Outros
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# FRAMEWORKS (React / Vite / Next / Nest)
+# =========================
+.next/
+.nest/
+.nuxt/
+.cache/
+.parcel-cache
+.eslintcache
+.stylelintcache
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Vite specific
+.vite/
+
+# =========================
+# PRISMA & DATABASE
+# =========================
+# Ignorar arquivos SQLite locais (se usar para dev)
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Se você gera o cliente Prisma em uma pasta customizada dentro do src (raro, mas acontece)
+# src/generated/client/
+
+# =========================
+# MISC & TEMPORARY
+# =========================
+tmp/
+temp/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Vercel / Netlify
+.vercel
+.netlify
+
+# TypeScript
+*.tsbuildinfo

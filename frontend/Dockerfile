@@ -1,0 +1,19 @@
+# Dockerfile para React Frontend
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copiar arquivos de dependências
+COPY package*.json ./
+
+# Instalar dependências
+RUN npm install
+
+# Copiar resto do código
+COPY . .
+
+# Expor porta
+EXPOSE 3000
+
+# Comando padrão
+CMD ["npm", "start"]
